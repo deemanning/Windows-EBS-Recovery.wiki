@@ -1,6 +1,6 @@
 # Restore-In-Place (Configuration/Application testing)
 
-The following process outlines steps to take to perform an instance recovery of a Windows server with EBS snapshot volumes.  This process aid in the test and evaluation of application upgrades, configuration changes, and all other server related changes that can potentially cause harm to the system.  These instructions should be followed before changes are made to the server instance to ensure the continued operational status of a tenant application. This process does not require a launch of an ACB-Recovery-AMI. 
+The following process outlines the steps to take to perform an instance recovery of a Windows server with EBS snapshot volumes.  This process aid in the test and evaluation of application upgrades, configuration changes, and all other server related changes that can potentially cause harm to the system.  These instructions should be followed before changes are made to the server instance to ensure the continued operational status of a tenant application. This process does not require a launch of an ACB-Recovery-AMI. 
 
 ## The following should be completed before any critical changes are applied to the server instance:
 
