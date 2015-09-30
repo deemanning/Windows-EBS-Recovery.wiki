@@ -1,0 +1,33 @@
+# Restore-In-Place (Configuration/Application testing)
+
+The following process outlines steps to take to perform an instance recovery of a Windows server with EBS snapshot volumes.  This process aid in the test and evaluation of application upgrades, configuration changes, and all other server related changes that can potentially cause harm to the system.  These instructions should be followed before changes are made to the server instance to ensure the continued operational status of a tenant application. This process does not require a launch of an ACB-Recovery-AMI. 
+
+## The following should be completed before any critical changes are applied to the server instance:
+
+Create a snapshot of each volume attached to the server instance
+
+* Name – Tag the name of the snapshot with an identical name of the server instance
+* Description – Note the purpose of the snapshot (Application Test, Configuration Test, etc... and the drive path “/dev/sda1”) “This make it easier to complete a filter search for the snapshots in the event there are several snapshots present and ensure that you know the drive path during the drive-attach configuration”
+
+## The following steps should be followed in the event the server is required to be recovered back to its original state:
+
+1.Shutdown the server instance from the C2S console by executing “Stop”
+
+2.Once the instance is completely stopped, create new EBS volumes from the snapshots that were previously created
+ 
+  * Perform a filter search of the snapshot description (Application Test, etc...) “This will populate all the server instances that were affected by the change”
+  * Select the Availability Zone from which the server is hosted for each new volume 
+  * After clicking “Create”, take note of the Volume IDs
+
+3.Detach the current volumes from the broken server instance
+
+4.Attach the snapshot volumes to the broken server instance
+
+  * Complete a search for the Volume ID
+  * Ensure that the Root drive is mounted as (/dev/sda1), all other drives depicted as (xvdf – xvdp)
+
+5.Power on the instance and validate operational status
+
+**Note**: The additional drives (D:, E:, etc...) that were attached to the instance prior to the recovery process may not automatically configure online once the server is powered on.
+
+This only requires an administrator to manually configure the additional drives as “online” within Disk Management.  However, this by running “ “ all disks will automatically configure as online after a recovery.  
